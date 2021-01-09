@@ -17,7 +17,7 @@ Filter actions are a powerful way to moderate your server. They're fully customi
 
 Throughout this guide, Filter actions will be referred to as FAs for the sake of brevity.
 
-## Usage?
+## Usage
 
 FAs are controlled by the `filteraction` command, invoked by `[filteraction` (or `[fa` for short.)
 
@@ -65,6 +65,14 @@ Now, if an admin sends a message, they will get a reply saying `hello, you are a
 
 `[fa trash myFirstAction`
 
+As you can see, the `reply<>` action has something inside of it. This is called an `argument`, and it can change how the filter or action behaves. Not all filters or actions have arguments, but when they do they're required. More detail can be found in the [filter list](#filter-list) and [action list](#action-list).
+
+If you make a cool FA and want to test it, you can use the `test` subcommand. For example, if we wanted to test our action `myFirstAction`, you'd just run:
+
+`[fa test myFirstAction`
+
+and it would give you a detailed printout of everything about your FA, including which filters passed, which didn't, and which actions succeeded (assuming all filters passed). This is useful for testing more complicated FAs.
+
 ## Examples
 __A filter that kicks a user if their message contains over 20 pings.__
 
@@ -89,7 +97,6 @@ __The Thanos filter: it bans everyone who sends a message__
 `[fa list thanosSnap`
 
 > `thanosSnap: filters [matchesRegex(.*)], actions [ban<0>]`
-
 
 ## Command list
 
