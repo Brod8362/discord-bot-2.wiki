@@ -4,7 +4,7 @@ All you need to know about using Filter Actions to their fullest
 
 ### Sections 
 * [What are 'Filter Actions'?](#what-are-filter-actions)
-* [How can I use FAs?](#how-can-i-use-fas)
+* [Usage](#usage)
 * [Examples](#examples)
 * [Command list](#command-list)
 * [Filter list](#filter-list)
@@ -17,7 +17,7 @@ Filter actions are a powerful way to moderate your server. They're fully customi
 
 Throughout this guide, Filter actions will be referred to as FAs for the sake of brevity.
 
-## How can I use FAs?
+## Usage?
 
 FAs are controlled by the `filteraction` command, invoked by `[filteraction` (or `[fa` for short.)
 
@@ -35,11 +35,35 @@ In a nutshell:
 
 `availableActions` (alias: `aa`) allows you to see all of the available actions, and the parameters they need. More detail is included in the [action list](#action-list)
 
-`availableFilters` (alias: `af`) allows you to see all of the available filters, and they parameters they need. More detail is inlcuded in the [filter list](#filter-list)
+`availableFilters` (alias: `af`) allows you to see all of the available filters, and they parameters they need. More detail is included in the [filter list](#filter-list)
 
 `list` allows you to see all of the FAs active on your server and some quick details about them. You may optionally provide the name of a specific FA to see only it's details.
 
 `multiadd` is like add, but you can add several filters/actions at once. This is strictly incompatible with spaces, making it mostly unsuitable for filters like `matchesRegex()` or actions like `reply<>`
+
+To add the filter `isAdmin()` to the FA `myFirstAction`, run this command:
+
+`[fa add myFirstAction isAdmin()`
+
+The FA `myFirstAction` will be created automatically, and is instantly live. All actions run on every message sent, so you should adjust your FAs accordingly.
+
+Now, let's add an action to our FA. 
+
+`[fa add myFirstAction pin<>`
+
+Now, we've added the `pin<>` action to our FA. Now that we have both a filter and an action, our FA is now live. If a person with the ADMINISTRATOR permission sends a message in any channel, the bot will pin that message.
+
+Let's say we want to change our action to reply instead of pin. The first step is removing the pin action, like so:
+
+`[fa remove myFirstAction pin` 
+
+Notice how we do NOT need `<>` here. When removing, you don't need to specify the arguments or even if it's a filter or action, you just need to complete the name. Let's make our FA instead reply, like this:
+
+`[fa add myFirstAction reply<hello, you are an admin!>`
+
+Now, if an admin sends a message, they will get a reply saying `hello, you are an admin!`. If we want to entirely get rid of our FA because we think it's silly, then we can just do this:
+
+`[fa trash myFirstAction`
 
 ## Examples
 __A filter that kicks a user if their message contains over 20 pings.__
