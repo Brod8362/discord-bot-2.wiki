@@ -41,35 +41,35 @@ In a nutshell:
 
 `multiadd` is like add, but you can add several filters/actions at once. This is strictly incompatible with spaces, making it mostly unsuitable for filters like `matchesRegex()` or actions like `reply<>`
 
-To add the filter `isAdmin()` to the FA `myFirstAction`, run this command:
+To add the filter `isAdmin()` to the FA `myFirstFA`, run this command:
 
-`[fa add myFirstAction isAdmin()`
+`[fa add myFirstFA isAdmin()`
 
-The FA `myFirstAction` will be created automatically, and is instantly live. All actions run on every message sent, so you should adjust your FAs accordingly.
+The FA `myFirstFA` will be created automatically, and is instantly live. All actions run on every message sent, so you should adjust your FAs accordingly.
 
 Now, let's add an action to our FA. 
 
-`[fa add myFirstAction pin<>`
+`[fa add myFirstFA pin<>`
 
 Now, we've added the `pin<>` action to our FA. Now that we have both a filter and an action, our FA is now live. If a person with the ADMINISTRATOR permission sends a message in any channel, the bot will pin that message.
 
 Let's say we want to change our action to reply instead of pin. The first step is removing the pin action, like so:
 
-`[fa remove myFirstAction pin` 
+`[fa remove myFirstFA pin` 
 
 Notice how we do NOT need `<>` here. When removing, you don't need to specify the arguments or even if it's a filter or action, you just need to complete the name. Let's make our FA instead reply, like this:
 
-`[fa add myFirstAction reply<hello, you are an admin!>`
+`[fa add myFirstFA reply<hello, you are an admin!>`
 
 Now, if an admin sends a message, they will get a reply saying `hello, you are an admin!`. If we want to entirely get rid of our FA because we think it's silly, then we can just do this:
 
-`[fa trash myFirstAction`
+`[fa trash myFirstFA`
 
 As you can see, the `reply<>` action has something inside of it. This is called an `argument`, and it can change how the filter or action behaves. Not all filters or actions have arguments, but when they do they're required. More detail can be found in the [filter list](#filter-list) and [action list](#action-list).
 
-If you make a cool FA and want to test it, you can use the `test` subcommand. For example, if we wanted to test our action `myFirstAction`, you'd just run:
+If you make a cool FA and want to test it, you can use the `test` subcommand. For example, if we wanted to test our action `myFirstFA`, you'd just run:
 
-`[fa test myFirstAction`
+`[fa test myFirstFA`
 
 and it would give you a detailed printout of everything about your FA, including which filters passed, which didn't, and which actions succeeded (assuming all filters passed). This is useful for testing more complicated FAs.
 
@@ -205,6 +205,24 @@ __The Thanos filter: it bans everyone who sends a message__
 > Arguments - none
 
 > Behavior - filter always passes. Useful for bypassing the safety measure.
+
+### `contains(content)`
+
+> Arguments - content (string)
+
+> Behavior - filter passes when message contains `content`
+
+### `mentionsRole(roleId)`
+
+> Arguments - roleId (role id)
+
+> Behavior - filter passes when message contains a mention to role with id `roleId`
+
+### `pingsEveryone()`
+
+> Arguments - none
+
+> Behavior - filter passes when message contains a ping to @everyone.
 
 ## Action list
 
