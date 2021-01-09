@@ -39,12 +39,12 @@ In a nutshell:
 
 `list` allows you to see all of the FAs active on your server and some quick details about them. You may optionally provide the name of a specific FA to see only it's details.
 
+`multiadd` is like add, but you can add several filters/actions at once. This is strictly incompatible with spaces, making it mostly unsuitable for filters like `matchesRegex()` or actions like `reply<>`
+
 ## Examples
 __A filter that kicks a user if their message contains over 20 pings.__
 
-`[fa add pingAutoKick hasPings(20)`
-
-`[fa add pingAutoKick kick<>`
+`[fa multiadd pingAutoKick hasPings(20) kick<>`
 
 `[fa list pingAutoKick`
 
@@ -52,9 +52,7 @@ __A filter that kicks a user if their message contains over 20 pings.__
 
 __A filter that bans anyone who says "potato"__
 
-`[fa add potatoBan matchesRegex(.*potato.*)`
-
-`[fa add potatoBan ban<0>`
+`[fa multiadd potatoBan matchesRegex(.*potato.*) ban<0>`
 
 `[fa list potatoBan`
 
@@ -62,9 +60,7 @@ __A filter that bans anyone who says "potato"__
 
 __The Thanos filter: it bans everyone who sends a message__
 
-`[fa add thanosSnap matchesRegex(.*)`
-
-`[fa add thanosSnap ban<0>`
+`[fa multiadd thanosSnap matchesRegex(.*) ban<0>`
 
 `[fa list thanosSnap`
 
@@ -73,61 +69,111 @@ __The Thanos filter: it bans everyone who sends a message__
 
 ## Command list
 
+`<> = required arguments, [] = optional arguments, ... = infinite arguments (space delimited)`
+
+### add \<faName\> \<filterOrAction\>
+
+> Aliases: `a`
+
+> Description: Add a new filter or action
+
+### multiadd \<faName\> \<filterOrAction\> [moreFiltersOrActions]...
+
+> Aliases: `ma`
+
+> Description: Like add, but for multiple filters or actions. Incompatible with spaces, making it unsuitable for actions with string inputs.
+
+### remove \<faName\> \<filterOrAction\>
+
+> Aliases: `r`
+
+> Description: Remove a filter or action
+
+### test \<faName\> [extra content]
+
+> Aliases: none
+
+> Description: Test a given FA on your message, with verbose results.
+
+### list [faName]
+
+> Aliases: `l`
+
+> Description: List all FAs on the server, or see the config of a specific one.
+
+### trash \<faName\>
+
+> Aliases: `t`
+
+> Description: Delete an entire FA.
+
+### availableFilters
+
+> Aliases: `af`
+
+> Description: See available filters.
+
+### availableActions
+
+> Aliases: `aa`
+
+> Description: See available actions.
+
 ## Filter list
 
 ### `isAdmin()`
 
-Arguments - none
+> Arguments - none
 
-Behavior - filter passes when message author has the ADMINISTRATOR permission.
+> Behavior - filter passes when message author has the ADMINISTRATOR permission.
 
 ### `hasPings(count)`
 
-Arguments - count (number)
+> Arguments - count (number)
 
-Behavior - filter passes when message has `count` or more user pings.
+> Behavior - filter passes when message has `count` or more user pings.
 
 ### `hasRolePings(count)`
 
-Arguments - count (number)
+> Arguments - count (number)
 
-Behavior - filter passes when message has `count` or more role pings.
+> Behavior - filter passes when message has `count` or more role pings.
 
 ### `hasInvite()`
 
-Arguments - none
+> Arguments - none
 
-Behavior - filter passes when message has one or more discord invite in it.
+> Behavior - filter passes when message has one or more discord invite in it.
 
 ### `hereFor(minutes)`
 
-Arguments - minutes (number)
+> Arguments - minutes (number)
 
-Behavior - filter passes when user has been in the server for LESS than `minutes` minutes.
+> Behavior - filter passes when user has been in the server for LESS than `minutes` minutes.
 
 ### `hasRole(roleid)`
 
-Arguments - roleid (role id)
+> Arguments - roleid (role id)
 
-Behavior - filter passes when user has role with ID `roleid`
+> Behavior - filter passes when user has role with ID `roleid`
 
 ### `matchesRegex(pattern)`
 
-Arguments - pattern (string)
+> Arguments - pattern (string)
 
-Behavior - filter passes when message contents match regex pattern `pattern`.
+> Behavior - filter passes when message contents match regex pattern `pattern`.
 
 ### `msgLength(chars)`
 
-Arguments - chars (number)
+> Arguments - chars (number)
 
-Behavior - filter passes when message length is longer than `chars`.
+> Behavior - filter passes when message length is longer than `chars`.
 
 ### `true()`
 
-Arguments - none
+> Arguments - none
 
-Behavior - filter always passes. Useful for bypassing the safety measure.
+> Behavior - filter always passes. Useful for bypassing the safety measure.
 
 ## Action list
 
@@ -175,4 +221,6 @@ Behavior - this action does nothing and always passes, and is primarily intended
 
 ## Quirks and Features 
 
-- As a safety measure, an FA will NOT execute naturally if there are no filters setup. Add the `true()` filter to bypass this.
+- As a safety measure, an FA will NOT execute naturally if there are no filters setup. Add the `true()` filter to bypass this. 
+- Filters are represented with () and actions are represented with \<>. This makes it easy to tell them apart at a glance.
+- The multiadd subcommand is handy for making quick, basic filters, simplifying things down to just one command.
