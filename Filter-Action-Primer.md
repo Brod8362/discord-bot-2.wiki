@@ -4,7 +4,8 @@ All you need to know about using Filter Actions to their fullest
 
 ### Sections 
 * [What are 'Filter Actions'?](#what-are-filter-actions)
-* [How can I use FAs?](#how-can-i-use-fas?)
+* [How can I use FAs?](#how-can-i-use-fas)
+* [Examples](#examples)
 * [Command list](#command-list)
 * [Filter list](#filter-list)
 * [Action list](#action-list)
@@ -37,6 +38,38 @@ In a nutshell:
 `availableFilters` (alias: `af`) allows you to see all of the available filters, and they parameters they need. More detail is inlcuded in the [filter list](#filter-list)
 
 `list` allows you to see all of the FAs active on your server and some quick details about them. You may optionally provide the name of a specific FA to see only it's details.
+
+## Examples
+__A filter that kicks a user if their message contains over 20 pings.__
+
+`[fa add pingAutoKick hasPings(20)`
+
+`[fa add pingAutoKick kick<>`
+
+`[fa list pingAutoKick`
+
+> `pingAutoKick: filters [hasPings(20)], actions [kick<>]`
+
+__A filter that bans anyone who says "potato"__
+
+`[fa add potatoBan matchesRegex(.*potato.*)`
+
+`[fa add potatoBan ban<0>`
+
+`[fa list potatoBan`
+
+> `potatoBan: filters [matchesRegex(.*potato.*)], actions [ban<0>]`
+
+__The Thanos filter: it bans everyone who sends a message__
+
+`[fa add thanosSnap matchesRegex(.*)`
+
+`[fa add thanosSnap ban<0>`
+
+`[fa list thanosSnap`
+
+> `thanosSnap: filters [matchesRegex(.*)], actions [ban<0>]`
+
 
 ## Command list
 
