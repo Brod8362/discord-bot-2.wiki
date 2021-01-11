@@ -226,47 +226,53 @@ __The Thanos filter: it bans everyone who sends a message__
 
 ## Action list
 
+### `assignRole<roleId>`
+
+> Arguments - roleId (role id)
+
+> Behavior - assign the message author the role with ID `roleId`
+
 ### `ban<days>`
 
-Arguments - days (number)
+> Arguments - days (number)
 
-Behavior - Ban the user and delete `days` worth of messages.
+> Behavior - Ban the user and delete `days` worth of messages.
 
 ### `delete<>`
 
-Arguments - none
+> Arguments - none
 
-Behavior - delete the message. Will fail if MANAGE_MESSAGES permission is not granted.
+> Behavior - delete the message. Will fail if MANAGE_MESSAGES permission is not granted.
 
 ### `kick<>`
 
-Arguments - none
+> Arguments - none
 
-Behavior - kick the author of the message. Will fail if KICK_MEMBERS permission is not granted.
+> Behavior - kick the author of the message. Will fail if KICK_MEMBERS permission is not granted.
 
 ### `pin<>`
 
-Arguments - none
+> Arguments - none
 
-Behavior - pin the message to the current channel. Will fail if MANAGE_MESSAGES permission is not granted, or if the pins are full (50).
+> Behavior - pin the message to the current channel. Will fail if MANAGE_MESSAGES permission is not granted, or if the pins are full (50).
 
 ### `reply<content>`
 
-Arguments - content (string)
+> Arguments - content (string)
 
-Behavior - reply to the message with the content `content`. 
+> Behavior - reply to the message with the content `content`. 
 
 ### `sendPM<content>`
 
-Arguments - content (string)
+> Arguments - content (string)
 
-Behavior - send a private message to the user with content `content`. Useful in conjunction with `delete<>` as you cannot reply to a deleted message.
+> Behavior - send a private message to the user with content `content`. Useful in conjunction with `delete<>` as you cannot reply to a deleted message.
 
 ### `nothing<>`
 
-Arguments - none
+> Arguments - none
 
-Behavior - this action does nothing and always passes, and is primarily intended for debugging.
+> Behavior - this action does nothing and always passes, and is primarily intended for debugging.
 
 ## Quirks and Features 
 
