@@ -47,6 +47,8 @@ To add the filter `isAdmin()` to the FA `myFirstFA`, run this command:
 
 The FA `myFirstFA` will be created automatically, and is instantly live. All actions run on every message sent, so you should adjust your FAs accordingly.
 
+Note that filters can be inverted, using `!`. For example, if you want to match when someone is NOT an admin, you would use `!isAdmin()` instead of `isAdmin()`. This is only applicable to filters.
+
 Now, let's add an action to our FA. 
 
 `[fa add myFirstFA pin<>`
@@ -192,7 +194,7 @@ __The Thanos filter: it bans everyone who sends a message__
 
 > Arguments - pattern (string)
 
-> Behavior - filter passes when message contents match regex pattern `pattern`.
+> Behavior - filter passes when message contents match regex pattern `pattern`. Only requires a partial match.
 
 ### `msgLength(chars)`
 
@@ -273,6 +275,19 @@ __The Thanos filter: it bans everyone who sends a message__
 > Arguments - none
 
 > Behavior - this action does nothing and always passes, and is primarily intended for debugging.
+
+### `send<channelID, content>`
+
+> Arguments - channelID (text channel ID>, content (string)
+
+> Behavior - sends a message `content` to channel with id `channelId`
+
+### `removeRole<roleId>`
+
+> Arguments - roleId (role id)
+
+> Behavior - remove the role with ID `roleID` from the message author
+
 
 ## Quirks and Features 
 
