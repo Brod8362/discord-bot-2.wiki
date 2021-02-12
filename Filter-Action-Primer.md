@@ -226,6 +226,12 @@ __The Thanos filter: it bans everyone who sends a message__
 
 > Behavior - filter passes when message contains a ping to @everyone.
 
+### `inChannel(channelId)`
+
+> Arguments - channelId (channel id)
+
+> Behavior - filter passes when message was sent in the channel with ID `channelId`
+
 ## Action list
 
 ### `assignRole<roleId>`
